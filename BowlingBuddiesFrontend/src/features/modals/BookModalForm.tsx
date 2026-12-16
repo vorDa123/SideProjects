@@ -129,7 +129,7 @@ function BookModalForm(props: ModalProps) {
           </div>
         </label>
       </div>
-      <div className="col-span-4 mt-5">
+      <div className="col-span-4 mt-5 md:col-span-6">
         <label htmlFor="resType" className="text-mh4">
           Type of reservation:
         </label>
@@ -144,7 +144,7 @@ function BookModalForm(props: ModalProps) {
           <option value="Training">Training</option>
         </select>
       </div>
-      <div className="col-span-8 md:col-span-2 md:mt-5">
+      <div className="col-span-8 mt-5">
         <label htmlFor="openJoin" className="text-mh4">
           Open join?
         </label>
