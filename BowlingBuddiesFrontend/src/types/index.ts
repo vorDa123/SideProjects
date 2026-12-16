@@ -245,6 +245,7 @@ export interface BookingContextTypes {
   joinPlayer?: (resId: string, player: PlayerData) => Promise<void>;
   addPlayer?: (resId: string, player: PlayerData) => Promise<void>;
   updateUserData?: (userData: UserData[]) => Promise<void>;
+  updateReservation?: (data: ReservationData) => Promise<void>;
 }
 
 export interface BookingProviderProps {

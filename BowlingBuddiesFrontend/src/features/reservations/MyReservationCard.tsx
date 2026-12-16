@@ -19,13 +19,15 @@ function MyReservationCard(props: MyReservationsProps) {
   const { myReservations } = useBooking();
   const [showModal, setShowModal] = useState<boolean>(false);
   const [showPlayerModal, setShowPlayerModal] = useState<boolean>(false);
-  const [isJoinClicked, setIsJoinClicked] = useState<boolean>(Boolean(props.myReservationData?.openJoin));
   const currentReservationData =
     myReservations?.find((slot) => slot.id === props.myReservationData?.id) ||
     props.myReservationData;
+  const [isJoinClicked, setIsJoinClicked] = useState<boolean>(
+    Boolean(currentReservationData?.openJoin),
+  );
   const handleShowModal = () => {
     setShowModal((prev) => !prev);
-    setIsJoinClicked(Boolean(props.myReservationData?.openJoin));
+    setIsJoinClicked(Boolean(currentReservationData?.openJoin));
   };
   const handleAddPlayer = () => {
     setShowModal((prev) => !prev);

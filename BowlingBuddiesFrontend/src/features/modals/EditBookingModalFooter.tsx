@@ -8,7 +8,7 @@ function EditBookModalFooter(props: ModalProps) {
           <BiggerButton
             variant="fill"
             buttonName="SAVE"
-            onClick={props.onClose}
+            type="submit"
           />
           <BiggerButton
             variant="no-fill"

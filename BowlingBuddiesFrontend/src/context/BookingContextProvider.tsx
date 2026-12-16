@@ -20,6 +20,7 @@ import {
   joinPlayerHandler,
   addPlayerHandler,
   updateUserDataHandler,
+  updateReservationHandler,
 } from "../services/bookingService.ts";
 import { getLoggedInUser } from "../services/loginRegister.ts";
 
@@ -243,6 +244,38 @@ export function BookingContextProvider({ children }: BookingProviderProps) {
     }
   };
 
+  const updateReservation = async (data: ReservationData) => {
+    try {
+      const response = await updateReservationHandler(data);
+      if (response?.status === "success") {
+        setMyReservations((prevReservations) =>
+          prevReservations.map((res) =>
+            res.id === data.id
+              ? {
+                  ...res,
+                  ...data,
+                  ...(response.price !== undefined && {
+                    price: Number(response.updatedReservation.price),
+                  }),
+                  ...(response.priceWithShoes !== undefined && {
+                    priceWithShoes: Number(
+                      response.updatedReservation.priceWithShoes,
+                    ),
+                  }),
+                }
+              : res,
+          ),
+        );
+      }
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("An unknown error occurred");
+      }
+    }
+  };
+
   const value: BookingContextTypes = {
     isLoadingCenters,
     isLoadingFreeSlots,
@@ -269,6 +302,7 @@ export function BookingContextProvider({ children }: BookingProviderProps) {
     joinPlayer: joinPlayer,
     addPlayer: addPlayer,
     updateUserData,
+    updateReservation,
   };
 
   return <BookingContext value={value}>{children}</BookingContext>;

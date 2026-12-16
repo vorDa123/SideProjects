@@ -154,6 +154,18 @@ const updateUserDataHandler = async (userData: UserData) => {
   }
 };
 
+const updateReservationHandler = async (data: ReservationData) => {
+  try {
+    const res = await axios.patch(
+      "http://localhost/BowlingBuddiesAPI/api/updateReservation.php",
+      data,
+    );
+    return res.data;
+  } catch (error) {
+    console.error("Server down ili error");
+  }
+};
+
 export {
   getNextFreeSlotHandler,
   getJoinSlotHandler,
@@ -165,4 +177,5 @@ export {
   getAllBookedSlots,
   addPlayerHandler,
   updateUserDataHandler,
+  updateReservationHandler,
 };

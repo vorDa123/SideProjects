@@ -129,37 +129,6 @@ function BookModalForm(props: ModalProps) {
           </div>
         </label>
       </div>
-      <div className="hidden md:block md:col-span-2 md:mt-5">
-        <label htmlFor="shoes" className="text-mh4">
-          Open join?
-        </label>
-        <br />
-        <label className="inline-flex items-center cursor-pointer w-max">
-          <input
-            name="openJoin"
-            type="checkbox"
-            className="sr-only peer"
-            defaultChecked={isJoinClicked}
-            onChange={toggleJoinClicked}
-          />
-
-          <div className="w-11.25 h-11.25 bg-white-100 border border-darkerBlue-100 rounded-m7 flex items-center justify-center transition-all peer-checked:bg-white-100 peer-checked:[&>svg]:block">
-            <svg
-              className="w-8 h-8 text-darkerBlue-100 hidden"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="3"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
-          </div>
-        </label>
-      </div>
       <div className="col-span-4 mt-5">
         <label htmlFor="resType" className="text-mh4">
           Type of reservation:
@@ -175,7 +144,7 @@ function BookModalForm(props: ModalProps) {
           <option value="Training">Training</option>
         </select>
       </div>
-      <div className="col-span-4 mt-5 md:hidden">
+      <div className="col-span-8 md:col-span-2 md:mt-5">
         <label htmlFor="openJoin" className="text-mh4">
           Open join?
         </label>

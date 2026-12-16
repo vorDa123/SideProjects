@@ -6,14 +6,18 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { ModalProps } from "../../types/index.ts";
 import { BookingFormContext } from "../../context/BookFormContext.ts";
+import { useBooking } from "../../hooks/useBooking.tsx";
+import type { FormEvent } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { formatDate } from "../../services/dateServices.ts";
 
 gsap.registerPlugin(useGSAP);
 
 function EditBookingModal(props: ModalProps) {
   const isJoinClicked = props.isJoinClicked ?? false;
   const currentHeight = isJoinClicked ? "95dvh" : "80dvh";
+  const { updateReservation, fetchAllBookings } = useBooking();
   const modalRef = useRef<HTMLDivElement>(null);
   const handleCloseModal = (e: React.MouseEvent<Element>) => {
     e.stopPropagation();
@@ -39,6 +43,29 @@ function EditBookingModal(props: ModalProps) {
         props.onClose?.();
       },
     });
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data = Object.fromEntries(formData);
+    const reservationData = {
+      id: props.myReservationData?.id,
+      bowlingCenterInfo: props.myReservationData?.bowlingCenterInfo,
+      startTime: `${data.time}`,
+      date: props.myReservationData?.date!,
+      shoesNeeded: data.shoesNeeded ? true : false,
+      openJoin: data.openJoin ? true : false,
+      duration: Number(data.duration),
+      numberOfPlayers: Number(data.players),
+      email: `${data.email}`,
+      phone: `${data.phone}`,
+      reservationType: "booked" as const,
+    };
+    console.log("Sent data: ", reservationData);
+    updateReservation!(reservationData!);
+    fetchAllBookings!();
+    closeModal();
   };
 
   useGSAP(
@@ -80,20 +107,25 @@ function EditBookingModal(props: ModalProps) {
               onClose={closeModal}
               myReservationData={props.myReservationData}
             />
-            <BookingFormContext value={{ isJoinClicked, toggleJoinClicked }}>
-              <BookModalForm myReservationData={props.myReservationData} />
-              {isJoinClicked && (
-                <BookModalPlayers
-                  onClose={closeModal}
-                  onAddPlayer={props.onAddPlayer}
-                  myReservationData={props.myReservationData}
-                />
-              )}
-            </BookingFormContext>
-            <EditBookModalFooter
-              onClose={closeModal}
-              myReservationData={props.myReservationData}
-            />
+            <form
+              onSubmit={handleSubmit}
+              className="col-span-8 grid grid-cols-8 gap-x-4 auto-rows-max"
+            >
+              <BookingFormContext value={{ isJoinClicked, toggleJoinClicked }}>
+                <BookModalForm myReservationData={props.myReservationData} />
+                {isJoinClicked && (
+                  <BookModalPlayers
+                    onClose={closeModal}
+                    onAddPlayer={props.onAddPlayer}
+                    myReservationData={props.myReservationData}
+                  />
+                )}
+              </BookingFormContext>
+              <EditBookModalFooter
+                onClose={closeModal}
+                myReservationData={props.myReservationData}
+              />
+            </form>
           </div>
         </div>
       </div>
