@@ -10,7 +10,6 @@ import { useBooking } from "../../hooks/useBooking.tsx";
 import type { FormEvent } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { formatDate } from "../../services/dateServices.ts";
 
 gsap.registerPlugin(useGSAP);
 
