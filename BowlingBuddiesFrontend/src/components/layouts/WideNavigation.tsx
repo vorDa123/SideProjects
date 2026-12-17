@@ -63,7 +63,7 @@ function WideNavigation() {
           <div className="md:flex md:flex-col md:text-th3 md:gap-8">
             <NavLink
               className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-tl-m15 rounded-bl-m15"
-              to="/dasboard"
+              to="/dashboard"
             >
               <div className="md:flex md:flex-row md:gap-6 md:items-center">
                 <FontAwesomeIcon icon={faHouse} />
