@@ -45,6 +45,7 @@ function WideNavigation() {
       <nav
         ref={navRef}
         className="hidden lg:block md:bg-lighterBlue-100 md:w-100 md:h-full md:fixed md:rounded-tr-t40 md:rounded-br-t40 md:text-white-100 md:z-10"
+        onMouseLeave={animationClose}
       >
         <div
           className="md:absolute md:-right-3 md:top-12 md:rounded-[50%] md:w-7 md:h-7 md:text-center md:bg-lighterBlue-95 mxl:top-12 lxl:top-14 cursor-pointer"
