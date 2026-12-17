@@ -28,14 +28,17 @@ function NarrowNavigation() {
     const tl = gsap.timeline({
       onComplete: () => toggleNavigation(),
     });
-    tl.to(".navText", { opacity: 0, duration: 0.1, ease: "power1.in" }).to(
-      navRef.current,
-      {
-        width: "25rem",
-        duration: 0.3,
-        ease: "power1.in",
-      },
-    );
+    tl.to(".navText", {
+      opacity: 0,
+      duration: 0.1,
+      ease: "power1.in",
+      delay: 0.3,
+    }).to(navRef.current, {
+      width: "25rem",
+      duration: 0.3,
+      ease: "power1.in",
+      delay: 0.2,
+    });
   });
 
   return (
@@ -54,26 +57,54 @@ function NarrowNavigation() {
         <div className="md:flex md:flex-col md:justify-around md:items-center md:h-full">
           <img className="navText" src={Logo} width={48} height={76} />
           <div className="md:flex md:flex-col md:text-th3 md:gap-8">
-            <NavLink className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15" onMouseEnter={animationOpen} to="/dashboard">
+            <NavLink
+              className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15"
+              onMouseEnter={animationOpen}
+              to="/dashboard"
+            >
               <FontAwesomeIcon icon={faHouse} />
             </NavLink>
-            <NavLink className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15" onMouseEnter={animationOpen} to="/bowlingalleys">
+            <NavLink
+              className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15"
+              onMouseEnter={animationOpen}
+              to="/bowlingalleys"
+            >
               <FontAwesomeIcon icon={faBowlingBall} />
             </NavLink>
-            <NavLink className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15" onMouseEnter={animationOpen} to="/openjoin">
+            <NavLink
+              className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15"
+              onMouseEnter={animationOpen}
+              to="/openjoin"
+            >
               <FontAwesomeIcon icon={faUsers} />
             </NavLink>
-            <NavLink className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15" onMouseEnter={animationOpen} to="/dashboard">
+            <NavLink
+              className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15"
+              onMouseEnter={animationOpen}
+              to="/dashboard"
+            >
               <FontAwesomeIcon icon={faBell} />
             </NavLink>
-            <NavLink className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15" onMouseEnter={animationOpen} to="/myprofile">
+            <NavLink
+              className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15"
+              onMouseEnter={animationOpen}
+              to="/myprofile"
+            >
               <FontAwesomeIcon icon={faCircleUser} />
             </NavLink>
-            <NavLink className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15" onMouseEnter={animationOpen} to="/dashboard">
+            <NavLink
+              className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15"
+              onMouseEnter={animationOpen}
+              to="/dashboard"
+            >
               <FontAwesomeIcon icon={faCircleInfo} />
             </NavLink>
           </div>
-          <NavLink to="/" className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15 md:text-th3" onMouseEnter={animationOpen}>
+          <NavLink
+            to="/"
+            className="navText hover:bg-darkerBlue-100 py-2 px-2 rounded-m15 md:text-th3"
+            onMouseEnter={animationOpen}
+          >
             <FontAwesomeIcon icon={faRightFromBracket} />
           </NavLink>
         </div>
