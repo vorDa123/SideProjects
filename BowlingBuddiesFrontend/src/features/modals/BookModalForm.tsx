@@ -38,7 +38,7 @@ function BookModalForm(props: ModalProps) {
       <label className="col-span-2 rounded-m15 w-full bg-lighterBlue-100 text-white-100 text-mh3 h-17">
         <input
           name="time"
-          type="checkbox"
+          type="radio"
           className="sr-only peer/full"
           defaultValue={`${hourToDisplay}:00`}
           defaultChecked={time === `${hourToDisplay}:00`}
@@ -50,7 +50,7 @@ function BookModalForm(props: ModalProps) {
       <label className="col-span-2 rounded-m15 w-full bg-lighterBlue-100 text-white-100 text-mh3 h-17">
         <input
           name="time"
-          type="checkbox"
+          type="radio"
           defaultValue={`${hourToDisplay}:15`}
           className="sr-only peer/fifteen"
           defaultChecked={time === `${hourToDisplay}:15`}
@@ -62,7 +62,7 @@ function BookModalForm(props: ModalProps) {
       <label className="col-span-2 rounded-m15 w-full bg-lighterBlue-100 text-white-100 text-mh3 h-17">
         <input
           name="time"
-          type="checkbox"
+          type="radio"
           defaultValue={`${hourToDisplay}:30`}
           className="sr-only peer/half"
           defaultChecked={time === `${hourToDisplay}:30`}
@@ -74,7 +74,7 @@ function BookModalForm(props: ModalProps) {
       <label className="col-span-2 rounded-m15 w-full bg-lighterBlue-100 text-white-100 text-mh3 h-17">
         <input
           name="time"
-          type="checkbox"
+          type="radio"
           defaultValue={`${hourToDisplay}:45`}
           className="sr-only peer/fortyfive"
           defaultChecked={time === `${hourToDisplay}:45`}
