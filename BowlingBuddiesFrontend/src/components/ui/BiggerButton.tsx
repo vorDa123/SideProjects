@@ -35,6 +35,23 @@ function BiggerButton(props: ButtonProps) {
         </button>
       </>
     );
+  } else if (props.variant === "delete") {
+    return (
+      <>
+        <button
+          type={props.type}
+          ref={props.ref}
+          className={
+            props.classOverride
+              ? props.classOverride
+              : `border-red-100 text-red-100 border-2 h-14.75 w-47.5 text-mh1 font-semibold py-2 px-8 rounded-m25 text-center cursor-pointer hover:bg-redHover-100 hover:text-white-100 focus:bg-redHover-100 focus:text-white-100 focus:border-2 focus:border-darkerBlue-100 active:w-45 active:h-13 ${props.classAppend}`
+          }
+          onClick={props.onClick}
+        >
+          {props.buttonName}
+        </button>
+      </>
+    );
   }
 }
 

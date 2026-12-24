@@ -21,6 +21,7 @@ import {
   addPlayerHandler,
   updateUserDataHandler,
   updateReservationHandler,
+  deleteReservationHandler,
 } from "../services/bookingService.ts";
 import { getLoggedInUser } from "../services/loginRegister.ts";
 
@@ -276,6 +277,20 @@ export function BookingContextProvider({ children }: BookingProviderProps) {
     }
   };
 
+  const deleteReservation = async (resId: string) => {
+    try {
+      await deleteReservationHandler(resId);
+      const res = await getMyReservationsHandler();
+      setMyReservations(res);
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("An unknown error occurred");
+      }
+    }
+  };
+
   const value: BookingContextTypes = {
     isLoadingCenters,
     isLoadingFreeSlots,
@@ -303,6 +318,7 @@ export function BookingContextProvider({ children }: BookingProviderProps) {
     addPlayer: addPlayer,
     updateUserData,
     updateReservation,
+    deleteReservation,
   };
 
   return <BookingContext value={value}>{children}</BookingContext>;

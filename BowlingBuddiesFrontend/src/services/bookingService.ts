@@ -166,6 +166,17 @@ const updateReservationHandler = async (data: ReservationData) => {
   }
 };
 
+const deleteReservationHandler = async (resId: string) => {
+  try {
+    await axios.delete(
+      "http://localhost/BowlingBuddiesAPI/api/deleteReservation.php",
+      { data: { id: resId } },
+    );
+  } catch (error) {
+    console.error("Server down ili error");
+  }
+};
+
 export {
   getNextFreeSlotHandler,
   getJoinSlotHandler,
@@ -178,4 +189,5 @@ export {
   addPlayerHandler,
   updateUserDataHandler,
   updateReservationHandler,
+  deleteReservationHandler,
 };

@@ -16,7 +16,7 @@ import { formatDateIntl } from "../../services/dateServices.ts";
 import { useBooking } from "../../hooks/useBooking.tsx";
 
 function MyReservationCard(props: MyReservationsProps) {
-  const { myReservations } = useBooking();
+  const { myReservations, deleteReservation } = useBooking();
   const [showModal, setShowModal] = useState<boolean>(false);
   const [showPlayerModal, setShowPlayerModal] = useState<boolean>(false);
   const currentReservationData =
@@ -39,6 +39,11 @@ function MyReservationCard(props: MyReservationsProps) {
   const handleBack = () => {
     setShowModal((prev) => !prev);
     setShowPlayerModal((prev) => !prev);
+  };
+
+  const handleCancel = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    await deleteReservation!(props.myReservationData?.id!);
   };
   const dateFormatToDisplay = formatDateIntl(currentReservationData!.date);
   return (
@@ -79,9 +84,13 @@ function MyReservationCard(props: MyReservationsProps) {
                 {currentReservationData?.bowlingCenterInfo?.name}
               </p>
             )}
-            <span className="cursor-pointer">
-              <FontAwesomeIcon icon={faXmark} /> Cancel
-            </span>
+            <button
+              onClick={handleCancel}
+              className="cursor-pointer inline-flex items-center gap-1"
+            >
+              <FontAwesomeIcon icon={faXmark} />
+              <span>Cancel</span>
+            </button>
           </div>
           <div className="flex flex-col gap-5 md:gap-3">
             <div className="flex flex-row gap-5">
